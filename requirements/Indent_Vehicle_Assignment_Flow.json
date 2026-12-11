@@ -1,0 +1,60 @@
+{
+  "taskId": "LF-DEMO",
+  "taskName": "Indent Vehicle Assignment Flow",
+  "testCases": [
+    {
+      "id": "TC_LOGIN_001",
+      "category": "Sanity",
+      "priority": "P0",
+      "title": "Valid user can log in and see the Dashboard",
+      "preconditions": "Application is reachable; valid test user exists",
+      "steps": ["Open the login page", "Enter the configured username and password", "Click Sign in"],
+      "expected": "Dashboard is displayed with the Create Indent link"
+    },
+    {
+      "id": "TC_INDENT_001",
+      "category": "Positive",
+      "priority": "P0",
+      "title": "Create an indent with valid details",
+      "preconditions": "User is logged in",
+      "steps": ["Open Create Indent", "Enter customer, pickup and drop", "Click Create"],
+      "expected": "Indent is created with number IND-<n> and status CREATED"
+    },
+    {
+      "id": "TC_INDENT_002",
+      "category": "Negative",
+      "priority": "P1",
+      "title": "Indent cannot be created without a customer",
+      "preconditions": "User is logged in",
+      "steps": ["Open Create Indent", "Leave customer empty; enter pickup and drop", "Click Create"],
+      "expected": "Error 'Customer is required' is shown and no indent is created"
+    },
+    {
+      "id": "TC_VEHICLE_001",
+      "category": "Positive",
+      "priority": "P0",
+      "title": "Assign a vehicle to a created indent",
+      "preconditions": "An indent in CREATED status exists (created by TC_INDENT_001)",
+      "steps": ["Open Assign Vehicle for the indent", "Select vehicle MH12AB1234", "Click Assign"],
+      "expected": "Indent shows vehicle MH12AB1234 and status VEHICLE_ASSIGNED"
+    },
+    {
+      "id": "TC_DRIVER_001",
+      "category": "Positive",
+      "priority": "P1",
+      "title": "Assign a driver to an indent that has a vehicle",
+      "preconditions": "Indent is in VEHICLE_ASSIGNED status",
+      "steps": ["Open Assign Driver for the indent", "Select a driver", "Click Assign"],
+      "expected": "Indent shows the driver and status DRIVER_ASSIGNED"
+    },
+    {
+      "id": "TC_DISPATCH_001",
+      "category": "Positive",
+      "priority": "P1",
+      "title": "Dispatch an indent that has vehicle and driver",
+      "preconditions": "Indent is in DRIVER_ASSIGNED status",
+      "steps": ["Open the indent", "Click Dispatch"],
+      "expected": "Indent status becomes DISPATCHED"
+    }
+  ]
+}

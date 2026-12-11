@@ -1,0 +1,3 @@
+npm run test:assign:ib:headed - Indet creation and Assing Driver and BA
+
+npm run test:inbound:headed - Only created Indent

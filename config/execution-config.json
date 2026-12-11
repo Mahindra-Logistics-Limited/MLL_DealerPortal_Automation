@@ -1,0 +1,28 @@
+{
+  "executionMode": "sequential",
+  "browser": "chrome",
+  "headless": false,
+  "loginBeforeEachTest": true,
+  "stopOnFailure": false,
+  "testTimeoutMs": 60000,
+  "selection": {
+    "suite": "all",
+    "testCaseIds": []
+  },
+  "suites": {
+    "smoke": ["TC_LOGIN_001", "TC_INDENT_001", "TC_VEHICLE_001"],
+    "regression": ["TC_LOGIN_001", "TC_INDENT_001", "TC_INDENT_002", "TC_VEHICLE_001"]
+  },
+  "dependencies": {
+    "TC_VEHICLE_001": ["TC_INDENT_001"],
+    "TC_DRIVER_001": ["TC_VEHICLE_001"]
+  },
+  "flows": [
+    { "sequence": 1, "name": "Common Login",   "enabled": true,  "testCases": ["TC_LOGIN_001"] },
+    { "sequence": 2, "name": "Create Indent",  "enabled": true,  "testCases": ["TC_INDENT_001", "TC_INDENT_002"] },
+    { "sequence": 3, "name": "Assign Vehicle", "enabled": true,  "testCases": ["TC_VEHICLE_001"] },
+    { "sequence": 4, "name": "Assign Driver",  "enabled": false, "testCases": ["TC_DRIVER_001"] },
+    { "sequence": 5, "name": "Dispatch",       "enabled": false, "testCases": ["TC_DISPATCH_001"] },
+    { "sequence": 6, "name": "Delivery",       "enabled": false, "testCases": [] }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "approvals": {
+    "TC_LOGIN_001": {
+      "hash": "d68268842875279ed710bbec940065de6bb503d566115c72ea03123ecfc24d05",
+      "approvedAt": "2026-10-29T07:00:22.335Z",
+      "approvedBy": "demo-setup (Claude)",
+      "sourceFile": "Indent_Vehicle_Assignment_Flow.xlsx"
+    },
+    "TC_INDENT_001": {
+      "hash": "955efbfa5659de8242117df1c7c71f41b86f632968d996b13360eb3c10d13c96",
+      "approvedAt": "2026-10-29T07:00:22.349Z",
+      "approvedBy": "demo-setup (Claude)",
+      "sourceFile": "Indent_Vehicle_Assignment_Flow.xlsx"
+    },
+    "TC_INDENT_002": {
+      "hash": "30aa287220c8bdb684064f2746ae8e4805655dc186ee1255b91945aefdf66d0b",
+      "approvedAt": "2026-10-29T07:00:22.349Z",
+      "approvedBy": "demo-setup (Claude)",
+      "sourceFile": "Indent_Vehicle_Assignment_Flow.xlsx"
+    },
+    "TC_VEHICLE_001": {
+      "hash": "2af2b4df1a75539820517d144d7fa565a74bb012f724edd09adc3047c9691b67",
+      "approvedAt": "2026-10-29T07:00:22.350Z",
+      "approvedBy": "demo-setup (Claude)",
+      "sourceFile": "Indent_Vehicle_Assignment_Flow.xlsx"
+    },
+    "TC_DISPATCH_001": {
+      "hash": "0eeee9590835304fe17f6f98271ca9b808b2443ad6e7c17dae3de4c13eb813d5",
+      "approvedAt": "2026-10-29T07:00:22.350Z",
+      "approvedBy": "demo-setup (Claude)",
+      "sourceFile": "Indent_Vehicle_Assignment_Flow.xlsx"
+    }
+  }
+}

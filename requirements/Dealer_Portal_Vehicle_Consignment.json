@@ -1,0 +1,40 @@
+{
+  "taskId": "DEALER-PORTAL",
+  "taskName": "Dealer Portal Vehicle Consignment",
+  "testCases": [
+    {
+      "id": "IB_V_1Shpr_1LR_1TRP_Veh1",
+      "category": "Positive",
+      "priority": "P0",
+      "title": "Vehicle Consignment - Single Shipper - 1 LR 1 Trip - Vehicle Count 1 - With OTM - Without Return - Without BA, Driver and Vehicle - Default Weight - No DO and INV - Happy Flow",
+      "preconditions": "Customer, Operations and Operations Manager users exist and do not require OTP; customer AS NASIK PLANT (A003) is configured with service FTL-Normal and vehicle type Pickup_1.2MT_6FT",
+      "steps": [
+        "Log in as Customer",
+        "Indent > Create Indent: Type=Vehicle, Movement Type=Inbound, Customer=AS NASIK PLANT (A003), Service=FTL-Normal, Vehicle Type=Pickup_1.2MT_6FT, Vehicle Count=1, generated REF reference number; Next",
+        "Expand the customer fieldset: Consignor 1=AS NASIK PLANT (A003), Consignee 1=AS ZAHEERABAD PLANT (A005), Pickup Date=today, Pickup Time=at least 5 minutes ahead; Save",
+        "Validate the Indent Preview and note the Indent ID; click Submit",
+        "Validate the notification; search the Indent by Indent Id; validate the table row; open View LR Details and validate",
+        "Log in as Operations, then as Operations Manager: find the same Indent ID and validate the same data"
+      ],
+      "expected": "Indent is created once with status Submitted; notification 'Trip Created Successfully'; table shows Indent Type Vehicle, today's Created Date and status Submitted; Preview, LR details and both other roles show the same Indent ID, Reference Number and business data"
+    },
+    {
+      "id": "OB_V_1Shpr_1LR_1TRP_Veh1",
+      "category": "Positive",
+      "priority": "P1",
+      "title": "Vehicle Consignment - Single Shipper - 1 LR 1 Trip - Vehicle Count 1 - Outbound (business description PENDING)",
+      "preconditions": "PENDING: Outbound business data not supplied",
+      "steps": ["PENDING: Outbound workflow not supplied"],
+      "expected": "PENDING: Outbound expected results not supplied"
+    },
+    {
+      "id": "MLL_V_1Shpr_1LR_1TRP_Veh1",
+      "category": "Positive",
+      "priority": "P1",
+      "title": "Vehicle Consignment - Single Shipper - 1 LR 1 Trip - Vehicle Count 1 - MLL (business description PENDING)",
+      "preconditions": "PENDING: MLL business data not supplied",
+      "steps": ["PENDING: MLL workflow not supplied"],
+      "expected": "PENDING: MLL expected results not supplied"
+    }
+  ]
+}

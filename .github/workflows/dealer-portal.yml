@@ -1,0 +1,50 @@
+# EXAMPLE pipeline for the Dealer Portal suites. It has NOT been run: it needs a GitHub repository, the secrets below
+# and a runner that can reach the QA environment. Adapt to your CI platform.
+name: dealer-portal-tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'inbound | outbound | mll | all'
+        default: inbound
+  schedule:
+    - cron: '30 1 * * 1-5'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      LOGIN_URL: ${{ vars.LOGIN_URL }}
+      APP_TIMEZONE: Asia/Kolkata
+      BROWSER: chromium
+      HEADLESS: 'true'
+      CUSTOMER_USERNAME: ${{ secrets.CUSTOMER_USERNAME }}
+      CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD }}
+      OPERATIONS_MANAGER_USERNAME: ${{ secrets.OPERATIONS_MANAGER_USERNAME }}
+      OPERATIONS_MANAGER_PASSWORD: ${{ secrets.OPERATIONS_MANAGER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:unit
+      - run: npm run lint
+      - name: Run selected suite
+        run: npm run test:${{ github.event.inputs.suite || 'inbound' }}
+      - name: Publish reports and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealer-portal-reports
+          path: |
+            reports/dealer/
+            test-results/dealer/
+          retention-days: 14
+      # Email: add a notification step here (for example a mail action or your CI platform's built-in
+      # notification) that attaches reports/dealer/junit.xml; keep SMTP credentials in the secret store.
